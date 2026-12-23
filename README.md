@@ -12,10 +12,10 @@ the official university document. Every answer comes back with citations, a
 confidence score, the retrieved sources, and follow-up suggestions. If the
 document does not contain the answer, the system says so instead of guessing.
 
-> **Live demo:** deployed on Streamlit Community Cloud (link added after
-> deployment). The cloud demo runs the same UI and RAG engine in embedded
-> mode; the lab architecture below — Streamlit → ngrok → FastAPI — is how it
-> runs locally and how it was presented.
+> **Live demo:** https://hindawi-ask.streamlit.app — the cloud demo runs
+> the same UI and RAG engine in embedded mode; the lab architecture below
+> (Streamlit → ngrok → FastAPI) is how it runs locally and how it was
+> presented.
 
 ---
 
