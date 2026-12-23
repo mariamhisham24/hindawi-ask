@@ -1,4 +1,4 @@
-# 🎓 Hindawi Ask — Lab Task 4
+# Hindawi Ask — Lab Task 4
 
 **A grounded RAG assistant with a Streamlit UI, a FastAPI endpoint exposed
 through ngrok, page-level citations, and a built-in evaluation benchmark.**
@@ -19,7 +19,7 @@ document does not contain the answer, the system says so instead of guessing.
 
 ---
 
-## ✨ Features
+## Features
 
 - **Grounded answers with citations** — every fact is extracted from the
   document and cited as `[Page X, §Section]`.
@@ -42,13 +42,13 @@ document does not contain the answer, the system says so instead of guessing.
 - **Benchmark tab** — runs the 8-case evaluation suite (the four Lab Task 2
   questions, tuition, housing, an Arabic question, and a hallucination
   probe) and reports pass/fail per case. Current result: **8/8 passed**.
-- **Highlighted sources**, follow-up question suggestions, 👍/👎 feedback,
+- **Highlighted sources**, follow-up question suggestions, /feedback,
   and a downloadable chat transcript.
 - **Optional LLM polish** — with `GEMINI_API_KEY` set, Gemini only rephrases
   the grounded facts; without a key the extractive answer is used, so the
   demo never depends on an external API.
 
-## 🏗️ Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -68,7 +68,7 @@ Community Cloud, which hosts a single process) the same UI imports the same
 RAG engine in-process when no `API_URL` is configured, so the public demo
 stays online without a laptop or tunnel.
 
-## 🔍 How the RAG engine works
+## How the RAG engine works
 
 1. **Load** — PyMuPDF extracts the PDF text page by page, keeping page
    numbers for citations.
@@ -85,7 +85,7 @@ stays online without a laptop or tunnel.
 5. **Evaluate** — `evaluate.py` checks expected evidence per question,
    including absence/hallucination probes; `test_rag.py` holds smoke tests.
 
-## 🚀 Run it locally (endpoint mode, as presented)
+## Run it locally (endpoint mode, as presented)
 
 ```powershell
 git clone https://github.com/mariamhisham24/hindawi-ask.git
@@ -118,7 +118,7 @@ clipboard (never printed), opens a tunnel to the running backend, and
 starts a second UI whose `API_URL` is the public ngrok URL — handy for
 proving in a live demo that the UI really talks to the endpoint.
 
-## ☁️ Deploy on Streamlit Community Cloud
+## Deploy on Streamlit Community Cloud
 
 1. Push this repository to GitHub.
 2. Go to [share.streamlit.io](https://share.streamlit.io), sign in with
@@ -128,7 +128,7 @@ proving in a live demo that the UI really talks to the endpoint.
    runs in embedded mode. (Setting an `API_URL` secret pointing at a hosted
    FastAPI backend switches it back to endpoint mode.)
 
-## 🔌 API reference
+## API reference
 
 Interactive Swagger docs are served at `<endpoint>/docs`.
 
@@ -146,14 +146,14 @@ curl -X POST <endpoint>/ask \
   -d '{"question": "Is there financial aid for international students?", "top_k": 3}'
 ```
 
-## 🧪 Evaluate
+## Evaluate
 
 ```powershell
 python evaluate.py     # 8-case benchmark incl. hallucination probes
 python -m pytest -q    # smoke tests (pip install pytest)
 ```
 
-## 📈 What improved over Lab Task 2
+## What improved over Lab Task 2
 
 | Lab Task 2 | Lab Task 4 (Hindawi Ask) |
 |---|---|
@@ -165,7 +165,7 @@ python -m pytest -q    # smoke tests (pip install pytest)
 | Single fixed document | Upload any PDF as a new knowledge base |
 | No evaluation harness | Benchmark suite + smoke tests + analytics |
 
-## 🗂️ Project structure
+## Project structure
 
 ```
 hindawi-ask/
@@ -179,7 +179,6 @@ hindawi-ask/
 ├── bootstrap_run.py               # Install deps, then launch (IDLE/double-click friendly)
 ├── run_hindawi_ask.bat            # Windows launcher
 ├── Lab_Task_4_Hindawi_Ask.ipynb   # Notebook version for form submission
-├── PRESENTATION.md                # Two-minute presentation script + likely questions
 ├── requirements.txt
 ├── .env.example                   # Optional GEMINI_API_KEY / API_URL placeholders
 ├── .streamlit/config.toml         # Streamlit theme
@@ -187,12 +186,12 @@ hindawi-ask/
     └── Tips Hindawi University Info.pdf
 ```
 
-## 🧰 Tech stack
+## Tech stack
 
 Python · Streamlit · FastAPI · Uvicorn · ngrok · scikit-learn (TF-IDF) ·
 PyMuPDF · pandas · NumPy · Pydantic
 
-## ⚠️ Limitations & next steps
+## Limitations & next steps
 
 - TF-IDF is lexical: it matches words, not deep meaning. The natural upgrade
   is dense embeddings (e.g. sentence-transformers) with a vector store such
@@ -202,6 +201,6 @@ PyMuPDF · pandas · NumPy · Pydantic
 - Uploaded documents live in memory for the session; persistent multi-user
   storage would need a database and authentication.
 
-## 📄 License
+## License
 
 MIT — see [LICENSE](LICENSE).
